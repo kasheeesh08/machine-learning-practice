@@ -27,3 +27,4 @@ df.info()
 print("\nUnique values in each column:")
 for column in df.columns:
     print(f"{column}: {df[column].unique()}")
+
