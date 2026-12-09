@@ -5,3 +5,6 @@ __pycache__/
 .ipynb_checkpoints/
 
 08-pandas-profiling/output.html
+
+# Generated machine learning models
+14-sklearn-pipelines/models/
