@@ -1,0 +1,48 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load the dataset
+df = pd.read_csv(
+    "27-outlier-removal-using-iqr-method/placement.csv"
+)
+
+# Calculate IQR boundaries
+percentile25 = df["placement_exam_marks"].quantile(0.25)
+percentile75 = df["placement_exam_marks"].quantile(0.75)
+
+iqr = percentile75 - percentile25
+
+upper_limit = percentile75 + 1.5 * iqr
+lower_limit = percentile25 - 1.5 * iqr
+
+# Trim upper outliers (as done in the reference notebook)
+new_df = df[
+    df["placement_exam_marks"] < upper_limit
+]
+
+print("Original dataset shape:", df.shape)
+print("Dataset shape after trimming:", new_df.shape)
+
+# Compare distributions before and after trimming
+plt.figure(figsize=(16, 8))
+
+plt.subplot(2, 2, 1)
+sns.histplot(df["placement_exam_marks"], kde=True)
+plt.title("Before Trimming - Distribution")
+
+plt.subplot(2, 2, 2)
+sns.boxplot(x=df["placement_exam_marks"])
+plt.title("Before Trimming - Boxplot")
+
+plt.subplot(2, 2, 3)
+sns.histplot(new_df["placement_exam_marks"], kde=True)
+plt.title("After Trimming - Distribution")
+
+plt.subplot(2, 2, 4)
+sns.boxplot(x=new_df["placement_exam_marks"])
+plt.title("After Trimming - Boxplot")
+
+plt.tight_layout()
+plt.show()
