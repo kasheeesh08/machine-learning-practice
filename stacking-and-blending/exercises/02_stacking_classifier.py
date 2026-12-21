@@ -1,0 +1,63 @@
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import (
+    RandomForestClassifier,
+    GradientBoostingClassifier,
+    StackingClassifier
+)
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report
+
+# Load dataset
+df = pd.read_csv("stacking-and-blending/reference/heart.csv")
+
+X = df.drop(columns=["target"])
+y = df["target"]
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=8
+)
+
+# Base estimators
+estimators = [
+    (
+        "rf",
+        RandomForestClassifier(
+            n_estimators=10,
+            random_state=42
+        )
+    ),
+    (
+        "knn",
+        KNeighborsClassifier(n_neighbors=10)
+    ),
+    (
+        "gbdt",
+        GradientBoostingClassifier(random_state=42)
+    )
+]
+
+# Stacking classifier
+clf = StackingClassifier(
+    estimators=estimators,
+    final_estimator=LogisticRegression(max_iter=1000),
+    cv=10
+)
+
+# Train
+clf.fit(X_train, y_train)
+
+# Predict
+y_pred = clf.predict(X_test)
+
+# Evaluate
+print("Stacking Accuracy:", accuracy_score(y_test, y_pred))
+
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
