@@ -1,0 +1,1 @@
+Learning extension created for this practice repository. It is not a folder from the original CampusX 100 Days of ML archive. Exercises use Ultralytics YOLO11n instance-segmentation weights and the public Ultralytics bus sample image.
