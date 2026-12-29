@@ -1,0 +1,1 @@
+Source note: This is an additional hands-on Object Detection practice module created to continue the learning sequence after Transfer Learning. It is not represented as content from the original CampusX 100 Days of ML archive. The exercises use Ultralytics YOLO11n pretrained weights and the public Ultralytics bus sample image.
